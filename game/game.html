@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tree Guessr – Images</title>
+    <title>Tree Guessr - En cours</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -41,16 +41,15 @@
 
         .gallery {
             display: grid;
-            grid-template-columns: repeat(3, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(3, minmax(280px, 1fr));
+            gap: 2rem;
             width: 100%;
-            max-width: 960px;
+            max-width: 1280px;
             margin-bottom: 2rem;
         }
-
         .slot {
             background: var(--card-bg);
-            border-radius: 1rem;
+            border-radius: 1.25rem;
             overflow: hidden;
             aspect-ratio: 3 / 4;
             display: flex;
@@ -163,6 +162,38 @@
 
         #suggestions.is-hidden { display: none; }
 
+        .input-row {
+            display: flex;
+            width: 100%;
+            max-width: 420px;
+            gap: 0.6rem;
+        }
+
+        .input-row input {
+            flex: 1;
+        }
+
+        #skip {
+            white-space: nowrap;
+        }
+
+        #scoreText {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-right: 0.8rem;
+            align-self: center;
+            font-weight: 500;
+            white-space: nowrap;
+            user-select: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        #scoreText:hover {
+            opacity: 0.85;
+            transform: scale(1.05);
+        }
+
+
 
     </style>
 </head>
@@ -180,11 +211,20 @@
 
 <div class="controls">
     <ul id="suggestions" class="is-hidden" role="listbox" aria-label="Suggestions"></ul>
-    <input id="answer" type="text" placeholder="Votre réponse..." />
+
+    <div class="input-row">
+        <span id="scoreText" aria-label="Score">Score: 0</span>
+        <input id="answer" type="text" placeholder="Votre réponse..." autocomplete="off" />
+        <button id="skip" class="btn" type="button" aria-hidden="true">⏩ Passer</button>
+    </div>
+
     <button id="playAgain" class="btn is-hidden" type="button" aria-hidden="true">
         🔁 Rejouer
     </button>
+
+
 </div>
+
 
 <script src="trees_data.js"></script>
 <script src="shake.js"></script>
@@ -206,7 +246,39 @@
         hint.textContent = text;
         hint.classList.remove('is-hidden');
     }
+
+    const skip = document.getElementById('skip');
+
+    function hideSkip() {
+        skip.classList.add('is-hidden');
+    }
+
+    skip.addEventListener('click', () => {
+        showHint("La réponse était: " + answer)
+        hideSkip();
+        showPlayAgain();
+
+        updateScore(-50);
+
+        done = true;
+    })
+
+    function updateScore(points) {
+        let score = parseInt(localStorage.getItem("score") || "0", 10);
+
+        score += points;
+
+        localStorage.setItem("score", score);
+        updateScoreText();
+    }
+
+    function updateScoreText() {
+        const scoreText = document.getElementById('scoreText');
+        scoreText.textContent = "Score: " + localStorage.getItem("score");
+
+    }
+
 </script>
-<script src="index.js"></script>
+<script src="../index/index.js"></script>
 </body>
 </html>

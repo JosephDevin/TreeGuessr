@@ -1,8 +1,8 @@
 {
-  "name": "app",
+  "name": "TreeGuessr_V2",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "index/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
